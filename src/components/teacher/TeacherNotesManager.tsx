@@ -73,7 +73,7 @@ export function TeacherNotesManager({ students: initialStudents }: Props) {
   };
 
   const handleDeleteNote = async (noteId: string) => {
-    if (!confirm("Cô có chắc muốn xóa ghi chú này không?")) return;
+    if (!confirm("Chị có chắc muốn xóa ghi chú này không?")) return;
 
     setDeletingId(noteId);
     try {
@@ -99,7 +99,7 @@ export function TeacherNotesManager({ students: initialStudents }: Props) {
   const handleRemoveStudentFromClass = async () => {
     if (!selectedStudent) return;
     const confirmed = confirm(
-      `Cô có chắc chắn muốn xóa học sinh "${selectedStudent.fullName}" khỏi lớp "${selectedStudent.className}" không?`
+      `Chị có chắc chắn muốn xóa học sinh "${selectedStudent.fullName}" khỏi lớp "${selectedStudent.className}" không?`
     );
     if (!confirmed) return;
 
@@ -198,7 +198,7 @@ export function TeacherNotesManager({ students: initialStudents }: Props) {
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[11px] px-2 py-0.5 rounded bg-accent-sage/20 text-[#244234] border border-accent-sage/40 font-medium">
-                Chỉ cô thấy ghi chú này
+                Chỉ chị thấy ghi chú này
               </span>
               <button
                 type="button"

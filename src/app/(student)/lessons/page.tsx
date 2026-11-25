@@ -53,7 +53,7 @@ export default async function StudentLessonsPage() {
                 Thư viện Giáo án & Bài giảng
               </h1>
               <p className="text-xs text-ink/70">
-                Tài liệu học tập và chuyên đề được cô đăng tải cho lớp của em
+                Tài liệu học tập và chuyên đề được chị đăng tải cho lớp của em
               </p>
             </div>
           </div>

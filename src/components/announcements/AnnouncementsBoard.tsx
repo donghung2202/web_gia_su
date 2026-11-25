@@ -46,7 +46,7 @@ export function AnnouncementsBoard({
   };
 
   const handleDelete = async (item: Announcement) => {
-    if (!confirm("Cô có chắc chắn muốn xóa thông báo này không?")) return;
+    if (!confirm("Chị có chắc chắn muốn xóa thông báo này không?")) return;
 
     setDeletingId(item.id);
     setMessage(null);
@@ -72,7 +72,7 @@ export function AnnouncementsBoard({
           <h2 className="font-serif text-lg font-bold text-ink">
             Bảng tin & Thông báo ({announcements.length})
           </h2>
-          <p className="text-xs text-ink/70">Lời nhắn, nhắc nhở và dặn dò từ cô Trâm</p>
+          <p className="text-xs text-ink/70">Lời nhắn, nhắc nhở và dặn dò từ chị Khánh</p>
         </div>
 
         {isTeacher && (

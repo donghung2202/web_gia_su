@@ -56,7 +56,7 @@ export function RequestsList({ initialRequests }: RequestsListProps) {
   };
 
   const handleReject = async (req: PendingRequestDetail) => {
-    if (!confirm(`Cô có chắc chắn muốn từ chối yêu cầu của học sinh ${req.full_name}?`)) {
+    if (!confirm(`Chị có chắc chắn muốn từ chối yêu cầu của học sinh ${req.full_name}?`)) {
       return;
     }
 
@@ -121,7 +121,7 @@ export function RequestsList({ initialRequests }: RequestsListProps) {
           Hiện tại không có yêu cầu nào đang chờ duyệt.
         </p>
         <p className="text-xs text-ink/50 mt-1">
-          Khi học sinh nhập mã lớp, danh sách sẽ hiển thị ở đây để cô phê duyệt.
+          Khi học sinh nhập mã lớp, danh sách sẽ hiển thị ở đây để chị phê duyệt.
         </p>
       </div>
     );
@@ -167,7 +167,7 @@ export function RequestsList({ initialRequests }: RequestsListProps) {
                 {/* Ô cho phép giáo viên sửa tên trước khi duyệt */}
                 <div>
                   <label className="block text-[11px] font-medium text-ink/70 mb-1">
-                    Họ tên học sinh (cô có thể sửa trước khi bấm Duyệt):
+                    Họ tên học sinh (chị có thể sửa trước khi bấm Duyệt):
                   </label>
                   <input
                     type="text"

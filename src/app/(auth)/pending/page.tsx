@@ -110,7 +110,7 @@ export default function PendingPage() {
         setFullName(check.normalizedName);
         setMessage({
           type: "success",
-          text: "Đã cập nhật thông tin thành công. Cô sẽ xem xét lại hồ sơ của em.",
+          text: "Đã cập nhật thông tin thành công. Chị sẽ xem xét lại hồ sơ của em.",
         });
         if (profile) {
           setProfile({ ...profile, full_name: check.normalizedName, status: "pending" });
@@ -131,7 +131,7 @@ export default function PendingPage() {
     setMessage(null);
 
     if (!joinCode.trim()) {
-      setMessage({ type: "error", text: "Vui lòng nhập mã lớp học do cô cung cấp." });
+      setMessage({ type: "error", text: "Vui lòng nhập mã lớp học do chị cung cấp." });
       return;
     }
 
@@ -182,7 +182,7 @@ export default function PendingPage() {
             <h1 className="font-serif text-xl sm:text-2xl font-semibold text-ink">
               Trang chờ duyệt vào lớp
             </h1>
-            <p className="text-xs text-ink/70">Lớp Văn Cô Trâm</p>
+            <p className="text-xs text-ink/70">Lớp Văn Chị Khánh</p>
           </div>
         </div>
 
@@ -201,14 +201,14 @@ export default function PendingPage() {
               ? "Hồ sơ của em đã bị từ chối"
               : hasReviewNote
               ? "Cô yêu cầu em chỉnh sửa lại thông tin"
-              : "Hồ sơ đang chờ cô duyệt vào lớp"}
+              : "Hồ sơ đang chờ chị duyệt vào lớp"}
           </div>
           <p className="text-xs leading-relaxed opacity-90">
             {isRejected
-              ? "Yêu cầu vào lớp chưa được chấp thuận. Em vui lòng liên hệ trực tiếp với cô Trâm nếu có sự nhầm lẫn."
+              ? "Yêu cầu vào lớp chưa được chấp thuận. Em vui lòng liên hệ trực tiếp với chị Khánh nếu có sự nhầm lẫn."
               : hasReviewNote
-              ? `Lời nhắn từ cô: "${profile?.review_note}"`
-              : "Sau khi em nhập mã lớp, cô sẽ đối chiếu họ tên thật và duyệt em vào lớp để bắt đầu học nhé!"}
+              ? `Lời nhắn từ chị: "${profile?.review_note}"`
+              : "Sau khi em nhập mã lớp, chị sẽ đối chiếu họ tên thật và duyệt em vào lớp để bắt đầu học nhé!"}
           </p>
         </div>
 
@@ -273,7 +273,7 @@ export default function PendingPage() {
                       ? "Đã duyệt"
                       : c.status === "rejected"
                       ? "Từ chối"
-                      : "Đang chờ cô duyệt"}
+                      : "Đang chờ chị duyệt"}
                   </span>
                 </div>
               ))}
@@ -306,11 +306,11 @@ export default function PendingPage() {
             />
             {profile?.name_locked ? (
               <span className="text-[11px] text-accent-gold mt-1 block">
-                Họ tên đã được xác nhận và khóa bởi cô.
+                Họ tên đã được xác nhận và khóa bởi chị.
               </span>
             ) : (
               <span className="text-[11px] text-ink/60 mt-1 block">
-                Tên sẽ được viết hoa chuẩn mực và gửi lại cho cô.
+                Tên sẽ được viết hoa chuẩn mực và gửi lại cho chị.
               </span>
             )}
           </div>
@@ -366,7 +366,7 @@ export default function PendingPage() {
               disabled={updating}
               className="btn-primary w-full text-xs py-2"
             >
-              {updating ? "Đang cập nhật..." : "Cập nhật và gửi lại cho cô"}
+              {updating ? "Đang cập nhật..." : "Cập nhật và gửi lại cho chị"}
             </button>
           )}
         </form>

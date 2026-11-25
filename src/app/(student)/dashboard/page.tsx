@@ -55,7 +55,7 @@ export default async function StudentDashboardPage() {
                 Góc học tập của {profile.full_name}
               </h1>
               <p className="text-xs text-ink/70">
-                Khối {profile.school_grade || "học"} • Đã được cô duyệt chính thức
+                Khối {profile.school_grade || "học"} • Đã được chị duyệt chính thức
               </p>
             </div>
           </div>
@@ -112,7 +112,7 @@ export default async function StudentDashboardPage() {
         {/* Bảng thời khóa biểu học tập */}
         <ClassScheduleBoard schedules={schedules} isTeacher={false} />
 
-        {/* Bảng tin thông báo từ cô */}
+        {/* Bảng tin thông báo từ chị */}
         <AnnouncementsBoard
           initialAnnouncements={announcements}
           isTeacher={false}
@@ -126,7 +126,7 @@ export default async function StudentDashboardPage() {
 
           {!myClasses || myClasses.length === 0 ? (
             <p className="text-xs text-ink/70">
-              Em chưa có lớp học chính thức nào. Nếu cần tham gia thêm lớp, hãy liên hệ với cô nhé!
+              Em chưa có lớp học chính thức nào. Nếu cần tham gia thêm lớp, hãy liên hệ với chị nhé!
             </p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">

@@ -79,7 +79,7 @@ export function ClassManagement({ initialClasses, pendingCount }: ClassManagemen
 
   const handleDeleteClass = async (classId: string, className: string) => {
     const confirmed = confirm(
-      `CẢNH BÁO:\nXóa lớp "${className}" sẽ xóa toàn bộ bài giảng, bài tập, lịch học và liên kết của học sinh trong lớp.\n\nCô có chắc chắn muốn xóa không?`
+      `CẢNH BÁO:\nXóa lớp "${className}" sẽ xóa toàn bộ bài giảng, bài tập, lịch học và liên kết của học sinh trong lớp.\n\nChị có chắc chắn muốn xóa không?`
     );
     if (!confirmed) return;
 
@@ -128,7 +128,7 @@ export function ClassManagement({ initialClasses, pendingCount }: ClassManagemen
     studentName: string,
     classId: string
   ) => {
-    const confirmed = confirm(`Cô có chắc chắn muốn xóa học sinh "${studentName}" khỏi lớp này không?`);
+    const confirmed = confirm(`Chị có chắc chắn muốn xóa học sinh "${studentName}" khỏi lớp này không?`);
     if (!confirmed) return;
 
     setRemovingMemberId(memberId);
@@ -158,7 +158,7 @@ export function ClassManagement({ initialClasses, pendingCount }: ClassManagemen
       {pendingCount > 0 && (
         <div className="p-4 bg-amber-50 border border-amber-200 rounded flex items-center justify-between">
           <div className="text-xs text-amber-900">
-            <span className="font-semibold">{pendingCount} học sinh</span> đang gửi mã xin gia nhập lớp và chờ cô duyệt.
+            <span className="font-semibold">{pendingCount} học sinh</span> đang gửi mã xin gia nhập lớp và chờ chị duyệt.
           </div>
           <a
             href="/teacher/requests"
@@ -187,7 +187,7 @@ export function ClassManagement({ initialClasses, pendingCount }: ClassManagemen
           <div className="flex items-center gap-2">
             <BookOpenIcon className="w-5 h-5 text-pink-deep" />
             <h2 className="font-serif text-lg font-semibold text-ink">
-              Các lớp học của cô ({classes.length})
+              Các lớp học của chị ({classes.length})
             </h2>
           </div>
           <button
@@ -247,7 +247,7 @@ export function ClassManagement({ initialClasses, pendingCount }: ClassManagemen
                 className="input-field text-sm uppercase tracking-wider"
               />
               <span className="text-[11px] text-ink/60 mt-0.5 block">
-                Mã này dùng để cô gửi cho học sinh nhập vào khi xin vào lớp.
+                Mã này dùng để chị gửi cho học sinh nhập vào khi xin vào lớp.
               </span>
             </div>
 
@@ -272,7 +272,7 @@ export function ClassManagement({ initialClasses, pendingCount }: ClassManagemen
 
         {classes.length === 0 ? (
           <p className="text-xs text-ink/60 py-4 italic">
-            Cô chưa tạo lớp học nào. Hãy bấm nút "+ Mở lớp học mới" ở trên để tạo lớp đầu tiên và lấy mã gửi cho học sinh nhé!
+            Chị chưa tạo lớp học nào. Hãy bấm nút "+ Mở lớp học mới" ở trên để tạo lớp đầu tiên và lấy mã gửi cho học sinh nhé!
           </p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
