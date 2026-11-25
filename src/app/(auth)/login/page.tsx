@@ -94,10 +94,10 @@ export default function LoginPage() {
             <BookOpenIcon className="w-6 h-6" />
           </div>
           <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
-            Lớp Văn Cô Trâm
+            Lớp Văn Chị Khánh
           </h1>
           <p className="text-sm text-ink/75 mt-1">
-            Đăng nhập vào không gian học tập và trao đổi bài viết
+            Đăng nhập vào không gian học tập và trao đổi bài viết của chị và em
           </p>
         </div>
 

@@ -8,8 +8,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Lớp Văn Cô Trâm | Học văn bằng sự thấu hiểu",
-  description: "Trang học tập và trao đổi bài vở môn Ngữ văn",
+  title: "Lớp Văn Chị Khánh | Học văn bằng sự thấu hiểu",
+  description: "Trang học tập và trao đổi bài vở môn Ngữ văn của lớp dạy văn chị Khánh",
 };
 
 export default function RootLayout({
