@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ClassItem, Lesson } from "@/lib/types";
 import { createLessonAction, deleteLessonAction } from "@/app/teacher/materialsActions";
 import { validateUploadFile } from "@/lib/fileValidation";
+import { createClient } from "@/lib/supabase/client";
 import { FileDownloadButton } from "@/components/materials/FileDownloadButton";
 import { TopicFilter, LESSON_TOPICS } from "@/components/materials/TopicFilter";
 
@@ -50,17 +51,56 @@ export function TeacherLessonsManager({ classes, initialLessons }: TeacherLesson
     setMessage(null);
     setLoading(true);
 
-    const formData = new FormData();
-    formData.append("classId", selectedClassId);
-    formData.append("title", title);
-    formData.append("topic", topic);
-    formData.append("content", content);
-    if (selectedFile) {
-      formData.append("file", selectedFile);
-    }
+    let uploadedFilePath: string | null = null;
+    const supabase = createClient();
 
     try {
-      const res = await createLessonAction(formData);
+      if (selectedFile) {
+        // Kiểm tra lại file trước khi upload
+        const check = validateUploadFile(selectedFile);
+        if (!check.isValid) {
+          setMessage({ type: "error", text: check.error || "File không hợp lệ." });
+          setLoading(false);
+          return;
+        }
+
+        // Đặt tên file lưu trên Storage CHỈ GỒM ASCII (UUID), tránh lỗi Invalid key
+        const ext = selectedFile.name.split(".").pop()?.toLowerCase() || "pdf";
+        const cleanExt = ext.replace(/[^a-zA-Z0-9]/g, "");
+        const storagePath = `${selectedClassId}/lessons/${crypto.randomUUID()}.${cleanExt}`;
+
+        // Upload trực tiếp từ browser lên Supabase Storage, không đi qua Vercel để tránh giới hạn 4.5MB (HTTP 413)
+        const { error: uploadError } = await supabase.storage
+          .from("class_materials")
+          .upload(storagePath, selectedFile, {
+            contentType: selectedFile.type || "application/pdf",
+            upsert: false,
+          });
+
+        if (uploadError) {
+          console.error("Storage upload error:", uploadError);
+          setMessage({
+            type: "error",
+            text: `Lỗi tải file lên lưu trữ: ${uploadError.message || "Không thể tải file."}`,
+          });
+          setLoading(false);
+          return;
+        }
+
+        uploadedFilePath = storagePath;
+      }
+
+      // Gửi metadata (JSON nhẹ) lên server action
+      const res = await createLessonAction({
+        classId: selectedClassId,
+        title,
+        topic,
+        content,
+        filePath: uploadedFilePath,
+        fileName: selectedFile ? selectedFile.name : null,
+        fileSize: selectedFile ? selectedFile.size : null,
+      });
+
       if (res.success) {
         setMessage({ type: "success", text: "Đã đăng bài học / tài liệu mới thành công!" });
         setTitle("");
@@ -69,9 +109,16 @@ export function TeacherLessonsManager({ classes, initialLessons }: TeacherLesson
         setIsCreating(false);
         window.location.reload();
       } else {
+        // Nếu insert DB thất bại, dọn dẹp file vừa upload trên storage
+        if (uploadedFilePath) {
+          await supabase.storage.from("class_materials").remove([uploadedFilePath]);
+        }
         setMessage({ type: "error", text: res.error || "Không thể đăng bài học." });
       }
-    } catch {
+    } catch (err: any) {
+      if (uploadedFilePath) {
+        await supabase.storage.from("class_materials").remove([uploadedFilePath]);
+      }
       setMessage({ type: "error", text: "Đã xảy ra lỗi khi tạo bài học." });
     } finally {
       setLoading(false);

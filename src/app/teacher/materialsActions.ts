@@ -8,55 +8,107 @@ import { Lesson, Assignment } from "@/lib/types";
 
 /**
  * Đăng giáo án / tài liệu học tập mới
+ * Chấp nhận data JSON (filePath đã upload trực tiếp từ client lên Storage)
+ * hoặc FormData cũ (nếu có trường hợp fallback)
  */
-export async function createLessonAction(formData: FormData) {
+export async function createLessonAction(
+  data:
+    | FormData
+    | {
+        classId: string;
+        title: string;
+        topic?: string;
+        content?: string | null;
+        filePath?: string | null;
+        fileName?: string | null;
+        fileSize?: number | null;
+      }
+) {
   const isTeacher = await isCurrentUserTeacher();
   if (!isTeacher) {
     return { success: false, error: "Bạn không có quyền thực hiện tác vụ này." };
   }
 
-  const classId = formData.get("classId") as string;
-  const title = (formData.get("title") as string)?.trim();
-  const topic = (formData.get("topic") as string)?.trim() || "Chung";
-  const content = (formData.get("content") as string)?.trim() || null;
-  const file = formData.get("file") as File | null;
-
-  if (!classId) return { success: false, error: "Vui lòng chọn lớp học." };
-  if (!title || title.length < 2) {
-    return { success: false, error: "Tiêu đề bài học phải có ít nhất 2 ký tự." };
-  }
-
-  const supabase = await createClient();
-  const { user } = await getCurrentUser();
-
+  let classId: string;
+  let title: string;
+  let topic: string;
+  let content: string | null = null;
   let filePath: string | null = null;
   let fileName: string | null = null;
   let fileSize: number | null = null;
 
-  // Nếu có file đính kèm, kiểm tra và tải lên Storage private
-  if (file && file.size > 0) {
-    const fileCheck = validateUploadFile(file);
-    if (!fileCheck.isValid) {
-      return { success: false, error: fileCheck.error };
+  if (data instanceof FormData) {
+    classId = data.get("classId") as string;
+    title = (data.get("title") as string)?.trim();
+    topic = (data.get("topic") as string)?.trim() || "Chung";
+    content = (data.get("content") as string)?.trim() || null;
+    const file = data.get("file") as File | null;
+
+    if (!classId) return { success: false, error: "Vui lòng chọn lớp học." };
+    if (!title || title.length < 2) {
+      return { success: false, error: "Tiêu đề bài học phải có ít nhất 2 ký tự." };
     }
 
-    const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-    filePath = `${classId}/lessons/${Date.now()}_${cleanName}`;
-    fileName = file.name;
-    fileSize = file.size;
+    if (file && file.size > 0) {
+      const fileCheck = validateUploadFile(file);
+      if (!fileCheck.isValid) {
+        return { success: false, error: fileCheck.error };
+      }
 
-    const fileBuffer = await file.arrayBuffer();
-    const { error: uploadError } = await supabase.storage
-      .from("class_materials")
-      .upload(filePath, fileBuffer, {
-        contentType: file.type,
-        upsert: false,
-      });
+      const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      filePath = `${classId}/lessons/${Date.now()}_${cleanName}`;
+      fileName = file.name;
+      fileSize = file.size;
 
-    if (uploadError) {
-      return { success: false, error: `Lỗi tải file lên: ${uploadError.message}` };
+      const supabase = await createClient();
+      const fileBuffer = await file.arrayBuffer();
+      const { error: uploadError } = await supabase.storage
+        .from("class_materials")
+        .upload(filePath, fileBuffer, {
+          contentType: file.type,
+          upsert: false,
+        });
+
+      if (uploadError) {
+        return { success: false, error: `Lỗi tải file lên: ${uploadError.message}` };
+      }
+    }
+  } else {
+    classId = data.classId;
+    title = data.title?.trim();
+    topic = data.topic?.trim() || "Chung";
+    content = data.content?.trim() || null;
+    filePath = data.filePath || null;
+    fileName = data.fileName || null;
+    fileSize = data.fileSize || null;
+
+    if (!classId) return { success: false, error: "Vui lòng chọn lớp học." };
+    if (!title || title.length < 2) {
+      return { success: false, error: "Tiêu đề bài học phải có ít nhất 2 ký tự." };
+    }
+
+    // Validate an toàn filePath nếu có
+    if (filePath) {
+      // Bắt buộc cấu trúc: {classId}/lessons/...
+      const isPathSafe =
+        !filePath.includes("..") &&
+        filePath.startsWith(`${classId}/lessons/`) &&
+        (filePath.toLowerCase().endsWith(".pdf") ||
+          filePath.toLowerCase().endsWith(".docx") ||
+          filePath.toLowerCase().endsWith(".doc") ||
+          filePath.toLowerCase().endsWith(".jpg") ||
+          filePath.toLowerCase().endsWith(".jpeg") ||
+          filePath.toLowerCase().endsWith(".png") ||
+          filePath.toLowerCase().endsWith(".webp"));
+
+      if (!isPathSafe) {
+        return { success: false, error: "Đường dẫn file tải lên không hợp lệ." };
+      }
     }
   }
+
+  const supabase = await createClient();
+  const { user } = await getCurrentUser();
 
   const { error: insertError } = await supabase.from("lessons").insert({
     class_id: classId,
@@ -70,6 +122,10 @@ export async function createLessonAction(formData: FormData) {
   });
 
   if (insertError) {
+    // Nếu có file vừa upload mà insert DB bị lỗi, xóa file trên storage để tránh rác
+    if (filePath) {
+      await supabase.storage.from("class_materials").remove([filePath]);
+    }
     return { success: false, error: insertError.message };
   }
 
