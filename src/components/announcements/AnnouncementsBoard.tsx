@@ -72,7 +72,7 @@ export function AnnouncementsBoard({
           <h2 className="font-serif text-lg font-bold text-ink">
             Bảng tin & Thông báo ({announcements.length})
           </h2>
-          <p className="text-xs text-ink/70">Lời nhắn, nhắc nhở và dặn dò từ chị Khánh</p>
+          <p className="text-xs text-ink/70">Lời nhắn, nhắc nhở và dặn dò</p>
         </div>
 
         {isTeacher && (

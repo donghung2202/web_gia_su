@@ -79,7 +79,7 @@ export function TeacherAssignmentsManager({
   };
 
   const handleDelete = async (item: Assignment) => {
-    if (!confirm(`Cô có chắc chắn muốn xóa bài tập "${item.title}" không?`)) {
+    if (!confirm(`Chị có chắc chắn muốn xóa bài tập "${item.title}" không?`)) {
       return;
     }
 
@@ -232,7 +232,7 @@ export function TeacherAssignmentsManager({
       {/* Danh sách bài tập đã giao */}
       {assignments.length === 0 ? (
         <div className="paper-card p-8 text-center text-ink/60 text-xs italic">
-          Cô chưa giao bài tập nào. Hãy bấm "+ Giao bài tập mới" ở trên để gửi đề bài cho các bạn học sinh.
+          Chị chưa giao bài tập nào. Hãy bấm "+ Giao bài tập mới" ở trên để gửi đề bài cho các bạn học sinh.
         </div>
       ) : (
         <div className="space-y-4">

@@ -113,12 +113,12 @@ export function AssignmentSubmissionForm({
         </div>
       )}
 
-      {/* Hiển thị Nhận xét & Điểm số từ cô nếu bài đã được chấm */}
+      {/* Hiển thị Nhận xét & Điểm số từ chị nếu bài đã được chấm */}
       {isGraded && feedback && (
         <div className="p-4 bg-accent-sage/15 border border-accent-sage/40 rounded space-y-3">
           <div className="flex items-center justify-between border-b border-accent-sage/30 pb-2">
             <span className="font-serif font-bold text-base text-[#244234]">
-              Kết quả chấm bài của Cô Trâm
+              Kết quả chấm bài
             </span>
             <div className="text-right">
               <span className="text-xs text-ink/70 block">Điểm tổng kết</span>
@@ -132,7 +132,7 @@ export function AssignmentSubmissionForm({
           {feedback.comment && (
             <div>
               <span className="text-xs font-semibold text-ink block mb-1">
-                Lời phê của cô:
+                Lời phê của chị:
               </span>
               <p className="text-sm text-ink leading-relaxed italic bg-white/80 p-3 rounded border border-accent-sage/30">
                 "{feedback.comment}"
@@ -283,12 +283,12 @@ export function AssignmentSubmissionForm({
             disabled={loading}
             className="btn-primary text-xs py-2 px-4"
           >
-            {loading ? "Đang gửi bài..." : submission ? "Cập nhật lại bài nộp" : "Gửi bài cho cô"}
+            {loading ? "Đang gửi bài..." : submission ? "Cập nhật lại bài nộp" : "Gửi bài cho chị"}
           </button>
         </form>
       ) : (
         <div className="p-3 bg-gray-50 border border-gray-200 rounded text-xs text-ink/70">
-          Bài viết đã được cô chấm điểm và hoàn thành. Em không thể chỉnh sửa bài nộp này nữa.
+          Bài viết đã được chị chấm điểm và hoàn thành. Em không thể chỉnh sửa bài nộp này nữa.
         </div>
       )}
     </div>

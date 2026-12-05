@@ -40,6 +40,14 @@ export default async function StudentDashboardPage() {
   const scorePoints = await getStudentScoreProgressAction();
   const schedules = await getStudentSchedulesAction();
 
+  const classNamesText =
+    myClasses && myClasses.length > 0
+      ? myClasses.map((c) => c.name).join(", ")
+      : "";
+  const classHeaderLabel = classNamesText
+    ? `Lớp học văn nhí nhảnh - ${classNamesText}`
+    : "Lớp học văn nhí nhảnh";
+
   return (
     <div className="min-h-screen bg-bg p-4 sm:p-8">
       <div className="max-w-3xl mx-auto space-y-6">
@@ -51,6 +59,9 @@ export default async function StudentDashboardPage() {
               <BookOpenIcon className="w-5 h-5" />
             </div>
             <div>
+              <p className="text-[11px] font-medium text-pink-deep tracking-wide">
+                {classHeaderLabel}
+              </p>
               <h1 className="font-serif text-2xl font-bold text-ink">
                 Góc học tập của {profile.full_name}
               </h1>

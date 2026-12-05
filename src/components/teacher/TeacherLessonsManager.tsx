@@ -126,7 +126,7 @@ export function TeacherLessonsManager({ classes, initialLessons }: TeacherLesson
   };
 
   const handleDelete = async (lesson: Lesson) => {
-    if (!confirm(`Cô có chắc chắn muốn xóa bài học "${lesson.title}" không?`)) {
+    if (!confirm(`Chị có chắc chắn muốn xóa bài học "${lesson.title}" không?`)) {
       return;
     }
 
@@ -295,7 +295,7 @@ export function TeacherLessonsManager({ classes, initialLessons }: TeacherLesson
       {/* Danh sách giáo án đã tạo */}
       {lessons.length === 0 ? (
         <div className="paper-card p-8 text-center text-ink/60 text-xs italic">
-          Cô chưa đăng bài học nào. Hãy bấm "+ Soạn bài học mới" để tạo tài liệu đầu tiên cho học sinh.
+          Chị chưa đăng bài học nào. Hãy bấm "+ Soạn bài học mới" để tạo tài liệu đầu tiên cho học sinh.
         </div>
       ) : (
         <div className="space-y-4">

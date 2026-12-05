@@ -112,7 +112,7 @@ export default async function TeacherGradingPage({
             </div>
           ) : (
             <div className="paper-card p-8 text-center text-xs text-ink/60 italic">
-              Cô chưa tạo đề bài nào để chấm. Hãy sang mục "Quản lý đề bài" để giao bài tập trước nhé!
+              Chị chưa tạo đề bài nào để chấm. Hãy sang mục "Quản lý đề bài" để giao bài tập trước nhé!
             </div>
           )}
         </main>

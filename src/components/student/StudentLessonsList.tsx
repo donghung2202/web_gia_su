@@ -20,7 +20,7 @@ export function StudentLessonsList({ initialLessons }: Props) {
   if (initialLessons.length === 0) {
     return (
       <div className="paper-card p-8 text-center text-ink/60 text-xs italic">
-        Hiện tại cô chưa đăng bài học hoặc tài liệu mới cho lớp của em.
+        Hiện tại chị chưa đăng bài học hoặc tài liệu mới cho lớp của em.
       </div>
     );
   }

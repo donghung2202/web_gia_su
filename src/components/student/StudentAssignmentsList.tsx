@@ -104,7 +104,7 @@ export function StudentAssignmentsList({ assignments }: StudentAssignmentsListPr
                 {item.file_path && (
                   <div>
                     <span className="text-[11px] font-medium text-ink/70 block mb-1">
-                      Đề bài đính kèm từ cô:
+                      Đề bài đính kèm từ chị:
                     </span>
                     <FileDownloadButton
                       filePath={item.file_path}

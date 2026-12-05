@@ -47,7 +47,7 @@ export async function submitAssignmentAction(formData: FormData) {
   if (existingSub?.status === "graded") {
     return {
       success: false,
-      error: "Bài nộp của bạn đã được cô chấm điểm, không thể chỉnh sửa nữa.",
+      error: "Bài nộp của em đã được chị chấm điểm, không thể chỉnh sửa nữa.",
     };
   }
 

@@ -269,7 +269,7 @@ export function SubmissionsGradingView({
                   {/* Lời nhận xét */}
                   <div>
                     <label className="block text-xs font-semibold text-ink mb-1">
-                      Lời phê & Nhận xét chi tiết của cô:
+                      Lời phê & Nhận xét chi tiết của chị:
                     </label>
                     <textarea
                       rows={3}

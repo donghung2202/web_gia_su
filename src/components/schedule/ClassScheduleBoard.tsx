@@ -63,7 +63,7 @@ export function ClassScheduleBoard({ schedules: initialSchedules, isTeacher = fa
   };
 
   const handleDelete = async (scheduleId: string) => {
-    if (!confirm("Cô có chắc muốn xóa lịch học này không?")) return;
+    if (!confirm("Chị có chắc muốn xóa lịch học này không?")) return;
 
     setDeletingId(scheduleId);
     try {
@@ -193,7 +193,7 @@ export function ClassScheduleBoard({ schedules: initialSchedules, isTeacher = fa
             </label>
             <input
               type="text"
-              placeholder="Ví dụ: Phòng học nhà cô Trâm hoặc https://meet.google.com/..."
+              placeholder="Ví dụ: Phòng học hoặc https://meet.google.com/..."
               value={roomOrLink}
               onChange={(e) => setRoomOrLink(e.target.value)}
               className="input-field text-sm"

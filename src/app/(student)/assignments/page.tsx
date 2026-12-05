@@ -14,6 +14,15 @@ export default async function StudentAssignmentsPage() {
 
   const supabase = await createClient();
 
+  const { data: myClasses } = await supabase.from("classes").select("name");
+  const classNamesText =
+    myClasses && myClasses.length > 0
+      ? myClasses.map((c) => c.name).join(", ")
+      : "";
+  const classHeaderLabel = classNamesText
+    ? `Lớp học văn nhí nhảnh - ${classNamesText}`
+    : "Lớp học văn nhí nhảnh";
+
   // 1. Học sinh truy vấn danh sách bài tập của các lớp mình đã tham gia
   const { data: assignments } = await supabase
     .from("assignments")
@@ -41,6 +50,9 @@ export default async function StudentAssignmentsPage() {
                 <BookOpenIcon className="w-5 h-5" />
               </div>
               <div>
+                <p className="text-[11px] font-medium text-pink-deep tracking-wide">
+                  {classHeaderLabel}
+                </p>
                 <h1 className="font-serif text-2xl font-bold text-ink">
                   Bài tập về nhà
                 </h1>
@@ -105,6 +117,9 @@ export default async function StudentAssignmentsPage() {
               <BookOpenIcon className="w-5 h-5" />
             </div>
             <div>
+              <p className="text-[11px] font-medium text-pink-deep tracking-wide">
+                {classHeaderLabel}
+              </p>
               <h1 className="font-serif text-2xl font-bold text-ink">
                 Bài tập về nhà
               </h1>

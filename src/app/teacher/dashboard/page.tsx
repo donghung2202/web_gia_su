@@ -36,7 +36,7 @@ export default async function TeacherDashboardPage() {
             </div>
             <div>
               <h1 className="font-serif text-2xl font-bold text-ink">
-                Bàn làm việc của Chị Khánh
+                Bàn làm việc — Lớp học văn nhí nhảnh
               </h1>
               <p className="text-xs text-ink/70">
                 Quản lý các lớp Ngữ văn, tài liệu bài giảng và chấm bài

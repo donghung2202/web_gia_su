@@ -14,6 +14,15 @@ export default async function StudentLessonsPage() {
 
   const supabase = await createClient();
 
+  const { data: myClasses } = await supabase.from("classes").select("name");
+  const classNamesText =
+    myClasses && myClasses.length > 0
+      ? myClasses.map((c) => c.name).join(", ")
+      : "";
+  const classHeaderLabel = classNamesText
+    ? `Lớp học văn nhí nhảnh - ${classNamesText}`
+    : "Lớp học văn nhí nhảnh";
+
   // Học sinh truy vấn giáo án qua RLS (chỉ thấy các bài học của lớp mình đã tham gia)
   const { data: rawLessons } = await supabase
     .from("lessons")
@@ -49,6 +58,9 @@ export default async function StudentLessonsPage() {
               <BookOpenIcon className="w-5 h-5" />
             </div>
             <div>
+              <p className="text-[11px] font-medium text-pink-deep tracking-wide">
+                {classHeaderLabel}
+              </p>
               <h1 className="font-serif text-2xl font-bold text-ink">
                 Thư viện Giáo án & Bài giảng
               </h1>

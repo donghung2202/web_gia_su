@@ -182,7 +182,7 @@ export default function PendingPage() {
             <h1 className="font-serif text-xl sm:text-2xl font-semibold text-ink">
               Trang chờ duyệt vào lớp
             </h1>
-            <p className="text-xs text-ink/70">Lớp Văn Chị Khánh</p>
+            <p className="text-xs text-ink/70">Lớp học văn nhí nhảnh</p>
           </div>
         </div>
 
@@ -200,12 +200,12 @@ export default function PendingPage() {
             {isRejected
               ? "Hồ sơ của em đã bị từ chối"
               : hasReviewNote
-              ? "Cô yêu cầu em chỉnh sửa lại thông tin"
+              ? "Chị yêu cầu em chỉnh sửa lại thông tin"
               : "Hồ sơ đang chờ chị duyệt vào lớp"}
           </div>
           <p className="text-xs leading-relaxed opacity-90">
             {isRejected
-              ? "Yêu cầu vào lớp chưa được chấp thuận. Em vui lòng liên hệ trực tiếp với chị Khánh nếu có sự nhầm lẫn."
+              ? "Yêu cầu vào lớp chưa được chấp thuận. Em vui lòng liên hệ trực tiếp với chị nếu có sự nhầm lẫn."
               : hasReviewNote
               ? `Lời nhắn từ chị: "${profile?.review_note}"`
               : "Sau khi em nhập mã lớp, chị sẽ đối chiếu họ tên thật và duyệt em vào lớp để bắt đầu học nhé!"}
