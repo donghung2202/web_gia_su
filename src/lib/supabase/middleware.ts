@@ -45,14 +45,34 @@ export async function updateSession(request: NextRequest) {
   const isAuthCallback = pathname.startsWith("/auth/callback");
   const isPendingPage = pathname.startsWith("/pending");
   const isSignOut = pathname.startsWith("/auth/signout");
+  const isPublicInfoPage =
+    pathname.startsWith("/gioi-thieu") ||
+    pathname.startsWith("/chinh-sach-bao-mat") ||
+    pathname.startsWith("/dieu-khoan") ||
+    pathname.startsWith("/lien-he");
 
-  // 1. Chưa đăng nhập
+  // Các đường dẫn yêu cầu đăng nhập
+  const isProtectedRoute =
+    pathname === "/" ||
+    pathname.startsWith("/dashboard") ||
+    pathname.startsWith("/lessons") ||
+    pathname.startsWith("/assignments") ||
+    pathname.startsWith("/teacher") ||
+    isPendingPage ||
+    isSignOut;
+
+  // 1. Chưa đăng nhập: chỉ chặn các route cần đăng nhập; route lạ cho qua để Next.js trả về 404 thật
   if (!user) {
-    if (!isAuthPage && !isAuthCallback) {
+    if (isProtectedRoute) {
       const url = request.nextUrl.clone();
       url.pathname = "/login";
       return NextResponse.redirect(url);
     }
+    return supabaseResponse;
+  }
+
+  // Cho phép xem các trang thông tin công khai ngay cả khi đã đăng nhập
+  if (isPublicInfoPage) {
     return supabaseResponse;
   }
 

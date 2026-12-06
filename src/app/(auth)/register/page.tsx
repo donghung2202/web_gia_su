@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { validateAndNormalizeName } from "@/lib/normalizeName";
 import { BookOpenIcon, GoogleIcon, FloralMotif } from "@/components/ui/Icons";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -104,7 +105,9 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <>
+      <SiteHeader />
+      <main className="flex-1 flex items-center justify-center p-4 sm:p-6">
       <div className="w-full max-w-md paper-card p-6 sm:p-8 relative">
         <div className="absolute top-0 right-0 w-12 h-12 border-t-2 border-r-2 border-pink/40 pointer-events-none" />
         <FloralMotif className="w-8 h-8 text-pink/40 absolute top-2 right-2 pointer-events-none" />
@@ -270,6 +273,7 @@ export default function RegisterPage() {
           </Link>
         </div>
       </div>
-    </main>
+      </main>
+    </>
   );
 }

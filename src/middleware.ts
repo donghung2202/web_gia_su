@@ -14,6 +14,6 @@ export const config = {
      * - favicon.ico (favicon file)
      * - Any static files with extensions (e.g. .svg, .png, .jpg)
      */
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|icon\\.svg|opengraph-image|sitemap\\.xml|robots\\.txt|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };

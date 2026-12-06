@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { BookOpenIcon, GoogleIcon, FloralMotif } from "@/components/ui/Icons";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -83,7 +84,9 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <>
+      <SiteHeader />
+      <main className="flex-1 flex items-center justify-center p-4 sm:p-6">
       <div className="w-full max-w-md paper-card p-6 sm:p-8 relative">
         {/* Họa tiết góc trang giấy */}
         <div className="absolute top-0 right-0 w-12 h-12 border-t-2 border-r-2 border-pink/40 pointer-events-none" />
@@ -186,6 +189,7 @@ export default function LoginPage() {
           </Link>
         </div>
       </div>
-    </main>
+      </main>
+    </>
   );
 }
